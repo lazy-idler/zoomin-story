@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ZOOMIN · Korean Heritage Story Hub</title>
+  <style>
+    :root {
+      --bg: #121722;
+      --card: #f5efe2;
+      --ink: #1a1c20;
+      --muted: #665842;
+      --gold: #d7bc82;
+      --seal: #ba322b;
+      --navy: #1f3d6e;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      background: radial-gradient(circle at top, #1d2536, #0d111a 78%);
+      color: var(--card);
+      min-height: 100vh;
+      padding: 24px 16px 56px;
+      line-height: 1.65;
+    }
+    .wrap { max-width: 780px; margin: 0 auto; }
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid rgba(215, 188, 130, 0.35);
+      padding-bottom: 14px;
+      margin-bottom: 18px;
+    }
+    .brand { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.14em; color: #f4e6c4; text-decoration: none; }
+    .brand span { display: block; font-size: 0.72rem; letter-spacing: 0.16em; color: var(--gold); font-weight: 600; margin-top: 2px; }
+    .lang-btn {
+      background: transparent;
+      color: var(--gold);
+      border: 1.5px solid var(--gold);
+      border-radius: 999px;
+      padding: 7px 15px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .global-banner {
+      background: rgba(215, 188, 130, 0.12);
+      border: 1px solid rgba(215, 188, 130, 0.38);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.88rem;
+      color: #f3e4c3;
+      margin-bottom: 20px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+    .pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(215, 188, 130, 0.4);
+      color: #e6d7b7;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .pill.active { background: var(--gold); color: #121722; border-color: var(--gold); }
+    .grid { display: grid; gap: 20px; }
+    article.card {
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 22px;
+      border: 2px solid #cbb68a;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .badge { background: var(--navy); color: #f9f4e9; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; }
+    .seal { background: var(--seal); color: #fff8ee; font-size: 0.78rem; font-weight: 800; padding: 4px 9px; border-radius: 5px; }
+    article h2 { font-size: 1.2rem; margin-bottom: 10px; color: #15171c; }
+    article p { font-size: 0.95rem; color: #2e323b; }
+    .video-box {
+      margin: 14px 0 16px;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #141a26;
+      border: 1.5px solid #9c7b47;
+    }
+    .video-box.shorts { max-width: 340px; aspect-ratio: 9 / 16; }
+    .video-box iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .video-placeholder {
+      padding: 22px 18px;
+      text-align: center;
+      color: #e9dcc0;
+      font-size: 0.88rem;
+    }
+    .video-placeholder a {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--gold);
+      color: #121722;
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 800;
+      font-size: 0.84rem;
+    }
+    .fact { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #bfa97d; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    footer { margin-top: 32px; text-align: center; font-size: 0.82rem; color: #8f9bb3; }
+    .cta-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .cta {
+      display: inline-block;
+      background: var(--gold);
+      color: #121722;
+      text-decoration: none;
+      font-weight: 800;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+    }
+    .cta.outline { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); }
+    [data-lang="en"] .ko { display: none; }
+    [data-lang="ko"] .en { display: none; }
+  </style>
+</head>
+<body data-lang="ko">
+  <div class="wrap">
+    <header>
+      <a class="brand" href="?">ZOOMIN<span>KOREAN HERITAGE ARCHIVE · BY JUMIN PARK</span></a>
+      <button class="lang-btn" onclick="toggleLanguage()">EN / 한국어</button>
+    </header>
+
+    <div class="global-banner" id="globalBanner">
+      <span class="ko">15초 유물 쇼츠와 함께 소장하신 굿즈의 이야기를 만나보세요.</span>
+      <span class="en">Explore the 15-second stories behind your Korean Heritage piece.</span>
+    </div>
+
+    <nav class="nav-pills" id="navPills"></nav>
+    <div class="grid" id="cardGrid"></div>
+
+    <footer>
+      <p id="footerBrand">© 2026 ZOOMIN (Jumin Park) · Zero-Inventory Heritage Craft</p>
+      <div class="cta-row" id="footerCtas"></div>
+    </footer>
+  </div>
+
+  <script>
+    function toggleLanguage() {
+      const b = document.body;
+      b.setAttribute("data-lang", b.getAttribute("data-lang") === "ko" ? "en" : "ko");
+    }
+
+    async function initHub() {
+      const params = new URLSearchParams(window.location.search);
+      const selectedId = params.get("id");
+      const res = await fetch("./stories.json");
+      const data = await res.json();
+      const ch = data.channel;
+
+      document.getElementById("globalBanner").innerHTML =
+        `<span class="ko">${ch.global_banner_ko}</span>` +
+        `<span class="en">${ch.global_banner_en}</span>`;
+
+      const pills = [`<a class="pill ${!selectedId ? "active" : ""}" href="?">ALL</a>`];
+      Object.values(data.artifacts).forEach((item) => {
+        pills.push(`<a class="pill ${selectedId === item.id ? "active" : ""}" href="?id=${item.id}">${item.seal} · ${item.id.toUpperCase()}</a>`);
+      });
+      document.getElementById("navPills").innerHTML = pills.join("");
+
+      const list = selectedId && data.artifacts[selectedId]
+        ? [data.artifacts[selectedId]]
+        : Object.values(data.artifacts);
+
+      document.getElementById("cardGrid").innerHTML = list.map((item) => {
+        const videoHtml = item.youtube_shorts_id
+          ? `<div class="video-box shorts"><iframe src="https://www.youtube.com/embed/${item.youtube_shorts_id}" title="${item.title_en}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`
+          : `<div class="video-box"><div class="video-placeholder">
+               <p class="ko">15초 줌인 쇼츠 채널에서 바로 감상하세요</p>
+               <p class="en">Watch the 15-second Zoom Inside short on our YouTube channel</p>
+               <a href="${ch.channel_url}" target="_blank" rel="noopener">YouTube @${ch.handle.replace(/^@/, "")}</a>
+             </div></div>`;
+
+        return `<article class="card">
+          <div class="card-top"><span class="badge">${item.badge}</span><span class="seal">${item.seal}</span></div>
+          <h2 class="ko">${item.title_ko}</h2>
+          <h2 class="en">${item.title_en}</h2>
+          ${videoHtml}
+          <p class="ko">${item.body_ko}</p>
+          <p class="en">${item.body_en}</p>
+          <div class="fact ko">${item.fact_ko}</div>
+          <div class="fact en">${item.fact_en}</div>
+        </article>`;
+      }).join("");
+
+      document.getElementById("footerCtas").innerHTML = `
+        <a class="cta" href="${ch.channel_url}" target="_blank" rel="noopener">YouTube: ${ch.brand} (${ch.handle})</a>
+        <a class="cta outline" href="${ch.store_url}" target="_blank" rel="noopener">Shop Collection</a>
+      `;
+    }
+    initHub();
+  </script>
+</body>
+</html>
