@@ -4,10 +4,16 @@
     "handle": "@zoominpark",
     "channel_url": "https://www.youtube.com/@zoominpark",
     "store_url": "https://marpple.shop/kr/zoominpark",
+    "store_urls": {
+      "kr": "https://marpple.shop/kr/zoominpark",
+      "en": "https://marpple.shop/en/zoominpark",
+      "jp": "https://marpple.shop/jp/zoominpark"
+    },
     "creator_name_ko": "박주민",
     "creator_name_en": "Jumin Park",
     "global_banner_ko": "새로운 한국 유물 컬렉션과 15초 줌인 스토리가 계속 업데이트됩니다.",
-    "global_banner_en": "New 15-second Korean Heritage stories & craft pieces drop regularly."
+    "global_banner_en": "New 15-second Korean Heritage stories & craft pieces drop regularly.",
+    "global_banner_jp": "15秒の韓国遺産ショート動画とグッズのストーリーをお届けします。海外配送(PayPal対応)も可能です。"
   },
   "artifacts": {
     "haetae": {

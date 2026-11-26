@@ -123,20 +123,24 @@
       font-size: 0.88rem;
     }
     .cta.outline { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); }
-    [data-lang="en"] .ko { display: none; }
-    [data-lang="ko"] .en { display: none; }
+    .region-links { margin-top: 10px; font-size: 0.78rem; color: #b5bfd4; }
+    .region-links a { color: var(--gold); text-decoration: none; margin: 0 5px; font-weight: 700; }
+    [data-lang="en"] .ko, [data-lang="en"] .jp { display: none; }
+    [data-lang="ko"] .en, [data-lang="ko"] .jp { display: none; }
+    [data-lang="jp"] .ko, [data-lang="jp"] .jp-hide { display: none; }
   </style>
 </head>
 <body data-lang="ko">
   <div class="wrap">
     <header>
       <a class="brand" href="?">ZOOMIN<span>KOREAN HERITAGE ARCHIVE · BY JUMIN PARK</span></a>
-      <button class="lang-btn" onclick="toggleLanguage()">EN / 한국어</button>
+      <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">KR / EN / JP</button>
     </header>
 
     <div class="global-banner" id="globalBanner">
       <span class="ko">15초 유물 쇼츠와 함께 소장하신 굿즈의 이야기를 만나보세요.</span>
-      <span class="en">Explore the 15-second stories behind your Korean Heritage piece.</span>
+      <span class="en">Explore the 15-second stories behind your Korean Heritage piece. Worldwide shipping (PayPal supported).</span>
+      <span class="jp">15秒の韓国遺産ショート動画とグッズのストーリーをお届けします。海外配送(PayPal対応)も可能です。</span>
     </div>
 
     <nav class="nav-pills" id="navPills"></nav>
@@ -145,29 +149,73 @@
     <footer>
       <p id="footerBrand">© 2026 ZOOMIN (Jumin Park) · Zero-Inventory Heritage Craft</p>
       <div class="cta-row" id="footerCtas"></div>
+      <div class="region-links" id="regionLinks"></div>
     </footer>
   </div>
 
   <script>
+    let currentChannel = null;
+
+    function detectInitialLang(params) {
+      const q = (params.get("lang") || "").toLowerCase();
+      if (q === "ko" || q === "en" || q === "jp") return q;
+      const nav = (navigator.language || "en").toLowerCase();
+      if (nav.startsWith("ko")) return "ko";
+      if (nav.startsWith("ja")) return "jp";
+      return "en";
+    }
+
+    function applyLangUi(lang) {
+      document.body.setAttribute("data-lang", lang);
+      const btn = document.getElementById("langBtn");
+      if (btn) btn.textContent = lang === "ko" ? "KR · EN/JP" : lang === "jp" ? "JP · KR/EN" : "EN · KR/JP";
+      if (!currentChannel) return;
+      const urls = currentChannel.store_urls || {
+        kr: currentChannel.store_url,
+        en: currentChannel.store_url.replace("/kr/", "/en/"),
+        jp: currentChannel.store_url.replace("/kr/", "/jp/")
+      };
+      const shopUrl = urls[lang] || urls.en || currentChannel.store_url;
+      const shopLabel = lang === "ko"
+        ? "마플샵 스토어 (국내 · KR)"
+        : lang === "jp"
+        ? "グローバルショップ (JP · 海外配送)"
+        : "Global Shop (Worldwide · PayPal)";
+      document.getElementById("footerCtas").innerHTML = `
+        <a class="cta" href="${currentChannel.channel_url}" target="_blank" rel="noopener">YouTube: ${currentChannel.brand} (${currentChannel.handle})</a>
+        <a class="cta outline" href="${shopUrl}" target="_blank" rel="noopener">${shopLabel}</a>
+      `;
+      document.getElementById("regionLinks").innerHTML = `
+        Direct Store:
+        <a href="${urls.kr}" target="_blank" rel="noopener">KR</a> ·
+        <a href="${urls.en}" target="_blank" rel="noopener">EN (Global)</a> ·
+        <a href="${urls.jp}" target="_blank" rel="noopener">JP</a>
+      `;
+    }
+
     function toggleLanguage() {
-      const b = document.body;
-      b.setAttribute("data-lang", b.getAttribute("data-lang") === "ko" ? "en" : "ko");
+      const cur = document.body.getAttribute("data-lang") || "ko";
+      const next = cur === "ko" ? "en" : cur === "en" ? "jp" : "ko";
+      applyLangUi(next);
     }
 
     async function initHub() {
       const params = new URLSearchParams(window.location.search);
+      const initialLang = detectInitialLang(params);
       const selectedId = params.get("id");
       const res = await fetch("./stories.json");
       const data = await res.json();
       const ch = data.channel;
+      currentChannel = ch;
 
       document.getElementById("globalBanner").innerHTML =
         `<span class="ko">${ch.global_banner_ko}</span>` +
-        `<span class="en">${ch.global_banner_en}</span>`;
+        `<span class="en">${ch.global_banner_en} Worldwide shipping (PayPal).</span>` +
+        `<span class="jp">${ch.global_banner_jp || ch.global_banner_en}</span>`;
 
-      const pills = [`<a class="pill ${!selectedId ? "active" : ""}" href="?">ALL</a>`];
+      const pills = [`<a class="pill ${!selectedId ? "active" : ""}" href="?lang=${initialLang}">ALL</a>`];
       Object.values(data.artifacts).forEach((item) => {
-        pills.push(`<a class="pill ${selectedId === item.id ? "active" : ""}" href="?id=${item.id}">${item.seal} · ${item.id.toUpperCase()}</a>`);
+        pills.push(`<a class="pill ${selectedId === item.id ? "active" : ""}" href="?id=${item.id}&lang=${initialLang}">${item.seal} · ${item.id.toUpperCase()}</a>`);
       });
       document.getElementById("navPills").innerHTML = pills.join("");
 
@@ -196,10 +244,7 @@
         </article>`;
       }).join("");
 
-      document.getElementById("footerCtas").innerHTML = `
-        <a class="cta" href="${ch.channel_url}" target="_blank" rel="noopener">YouTube: ${ch.brand} (${ch.handle})</a>
-        <a class="cta outline" href="${ch.store_url}" target="_blank" rel="noopener">Shop Collection</a>
-      `;
+      applyLangUi(initialLang);
     }
     initHub();
   </script>
