@@ -3,7 +3,57 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ZOOMIN · Korean Heritage Story Hub</title>
+  <title>ZOOMIN · Korean Heritage Story Hub &amp; Multilingual Folklore Archive</title>
+  <meta name="description" content="Explore 15-second Korean Heritage artifact stories (Haetae, Daedongyeojido, Sujeo, Seonbi), bilingual Korean folktales &amp; Hangul study books on Amazon KDP, and ZOOMIN Seoul &amp; Minhwa craft goods." />
+  <link rel="canonical" href="https://lazy-idler.github.io/zoomin-story/" />
+  <link rel="alternate" hreflang="x-default" href="https://lazy-idler.github.io/zoomin-story/" />
+  <link rel="alternate" hreflang="de" href="https://lazy-idler.github.io/zoomin-story/de/" />
+  <link rel="alternate" hreflang="en" href="https://lazy-idler.github.io/zoomin-story/en/" />
+  <link rel="alternate" hreflang="ja" href="https://lazy-idler.github.io/zoomin-story/ja/" />
+  <link rel="alternate" hreflang="ko" href="https://lazy-idler.github.io/zoomin-story/ko/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="ZOOMIN Korean Heritage &amp; Folklore Hub" />
+  <meta property="og:title" content="ZOOMIN · Korean Heritage Story Hub &amp; Folktales (DE/EN/JA/KO)" />
+  <meta property="og:description" content="QR artifact story archive (Haetae, Daedongyeojido, Sujeo, Seonbi), Hangul Unlocked &amp; Korean Sentence Patterns on Amazon KDP, and bilingual Korean folktales." />
+  <meta property="og:url" content="https://lazy-idler.github.io/zoomin-story/" />
+  <meta property="og:image" content="https://lazy-idler.github.io/zoomin-story/assets/vol01_de_kr_cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "name": "ZOOMIN Korean Heritage & Folklore Hub",
+        "url": "https://lazy-idler.github.io/zoomin-story/",
+        "inLanguage": ["ko", "en", "de", "ja"],
+        "author": {
+          "@type": "Person",
+          "name": "Zoomin Park"
+        }
+      },
+      {
+        "@type": "Book",
+        "name": "Hangul Unlocked: Master Korean Pronunciation, Batchim & 300 Essential Words",
+        "author": { "@type": "Person", "name": "Zoomin Park" },
+        "publisher": { "@type": "Organization", "name": "ZOOMIN" },
+        "inLanguage": ["en", "ko"],
+        "bookFormat": ["https://schema.org/EBook", "https://schema.org/Paperback"],
+        "url": "https://www.amazon.com/dp/B0HBFZKB53",
+        "sameAs": "https://www.amazon.com/dp/B0HT3YRG5H"
+      },
+      {
+        "@type": "Book",
+        "name": "Korean Sentence Patterns: 50 Core Grammar Frames & Particle Drills",
+        "author": { "@type": "Person", "name": "Zoomin Park" },
+        "publisher": { "@type": "Organization", "name": "ZOOMIN" },
+        "inLanguage": ["en", "ko"],
+        "bookFormat": "https://schema.org/Paperback",
+        "url": "https://www.amazon.com/dp/B0HT416MP6"
+      }
+    ]
+  }
+  </script>
   <style>
     :root {
       --bg: #121722;
@@ -16,31 +66,57 @@
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
       background: radial-gradient(circle at top, #1d2536, #0d111a 78%);
       color: var(--card);
       min-height: 100vh;
-      padding: 24px 16px 56px;
+      padding: 20px 16px 56px;
       line-height: 1.65;
     }
-    .wrap { max-width: 780px; margin: 0 auto; }
+    .wrap { max-width: 860px; margin: 0 auto; }
     header {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
       border-bottom: 1px solid rgba(215, 188, 130, 0.35);
       padding-bottom: 14px;
-      margin-bottom: 18px;
+      margin-bottom: 14px;
     }
-    .brand { font-size: 1.4rem; font-weight: 800; letter-spacing: 0.14em; color: #f4e6c4; text-decoration: none; }
-    .brand span { display: block; font-size: 0.72rem; letter-spacing: 0.16em; color: var(--gold); font-weight: 600; margin-top: 2px; }
+    .brand { font-size: 1.38rem; font-weight: 800; letter-spacing: 0.14em; color: #f4e6c4; text-decoration: none; }
+    .brand span { display: block; font-size: 0.72rem; letter-spacing: 0.14em; color: var(--gold); font-weight: 600; margin-top: 2px; }
+    .header-controls { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .seo-hub-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(215, 188, 130, 0.28);
+      font-size: 0.82rem;
+    }
+    .seo-hub-nav .label { color: var(--gold); font-weight: 800; margin-right: 4px; }
+    .hub-link {
+      padding: 4px 11px;
+      border-radius: 999px;
+      border: 1px solid rgba(215, 188, 130, 0.45);
+      color: #f4e6c4;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.8rem;
+    }
+    .hub-link:hover { background: rgba(215, 188, 130, 0.2); }
     .lang-btn {
       background: transparent;
       color: var(--gold);
       border: 1.5px solid var(--gold);
       border-radius: 999px;
-      padding: 7px 15px;
-      font-size: 0.85rem;
+      padding: 6px 14px;
+      font-size: 0.82rem;
       font-weight: 700;
       cursor: pointer;
     }
@@ -51,7 +127,7 @@
       padding: 12px 16px;
       font-size: 0.88rem;
       color: #f3e4c3;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
       display: flex;
       justify-content: space-between;
       align-items: center;
@@ -81,8 +157,8 @@
     .card-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
     .badge { background: var(--navy); color: #f9f4e9; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; padding: 4px 10px; border-radius: 6px; text-transform: uppercase; }
     .seal { background: var(--seal); color: #fff8ee; font-size: 0.78rem; font-weight: 800; padding: 4px 9px; border-radius: 5px; }
-    article h2 { font-size: 1.2rem; margin-bottom: 10px; color: #15171c; }
-    article p { font-size: 0.95rem; color: #2e323b; }
+    article h2, section.card h2 { font-size: 1.22rem; margin-bottom: 10px; color: #15171c; }
+    article p, section.card p { font-size: 0.95rem; color: #2e323b; margin-bottom: 10px; }
     .video-box {
       margin: 14px 0 16px;
       border-radius: 14px;
@@ -110,6 +186,62 @@
       font-size: 0.84rem;
     }
     .fact { margin-top: 12px; padding-top: 10px; border-top: 1px dashed #bfa97d; font-size: 0.85rem; color: var(--muted); font-weight: 600; }
+    .seo-section {
+      margin-top: 28px;
+      background: var(--card);
+      color: var(--ink);
+      border-radius: 18px;
+      padding: 24px;
+      border: 2px solid #cbb68a;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35);
+    }
+    .seo-section h2 { font-size: 1.25rem; color: #15171c; margin-bottom: 10px; border-bottom: 1px solid #d4c3a0; padding-bottom: 8px; }
+    .seo-section h3 { font-size: 1.02rem; color: var(--navy); margin: 14px 0 6px; }
+    .seo-section p { font-size: 0.94rem; color: #2b303a; margin-bottom: 10px; }
+    .hub-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(185px, 1fr)); gap: 12px; margin: 14px 0; }
+    .hub-card {
+      background: #fffdf8;
+      border: 1.5px solid #d4c3a0;
+      border-radius: 12px;
+      padding: 14px;
+      text-decoration: none;
+      color: var(--ink);
+      display: block;
+    }
+    .hub-card strong { display: block; color: var(--navy); margin-bottom: 4px; font-size: 0.95rem; }
+    .hub-card span { font-size: 0.83rem; color: #474d59; display: block; }
+    .kdp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin: 14px 0; }
+    .kdp-box {
+      background: #fffdf8;
+      border: 1.5px solid #d4c3a0;
+      border-radius: 12px;
+      padding: 15px;
+    }
+    .kdp-box h3 { margin-top: 0; font-size: 0.98rem; }
+    .kdp-box a.btn-sm {
+      display: inline-block;
+      margin-top: 8px;
+      margin-right: 6px;
+      background: var(--navy);
+      color: #fff;
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 7px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+    .minhwa-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(135px, 1fr)); gap: 10px; margin-top: 12px; }
+    .minhwa-tile {
+      background: #fff;
+      border: 1px solid #d4c3a0;
+      border-radius: 10px;
+      overflow: hidden;
+      text-align: center;
+      font-size: 0.78rem;
+      color: #2e323b;
+    }
+    .minhwa-tile img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; display: block; }
+    .minhwa-tile span { display: block; padding: 6px 6px 8px; font-weight: 700; }
     footer { margin-top: 32px; text-align: center; font-size: 0.82rem; color: #8f9bb3; }
     .cta-row { display: flex; justify-content: center; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
     .cta {
@@ -123,7 +255,7 @@
       font-size: 0.88rem;
     }
     .cta.outline { background: transparent; color: var(--gold); border: 1.5px solid var(--gold); }
-    .region-links { margin-top: 10px; font-size: 0.78rem; color: #b5bfd4; }
+    .region-links { margin-top: 12px; font-size: 0.8rem; color: #b5bfd4; }
     .region-links a { color: var(--gold); text-decoration: none; margin: 0 5px; font-weight: 700; }
     [data-lang="en"] .ko, [data-lang="en"] .jp { display: none; }
     [data-lang="ko"] .en, [data-lang="ko"] .jp { display: none; }
@@ -133,9 +265,19 @@
 <body data-lang="ko">
   <div class="wrap">
     <header>
-      <a class="brand" href="?">ZOOMIN<span>KOREAN HERITAGE ARCHIVE · BY JUMIN PARK</span></a>
-      <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">KR / EN / JP</button>
+      <a class="brand" href="?">ZOOMIN<span>KOREAN HERITAGE &amp; FOLKLORE · ZOOMIN PARK (박주민)</span></a>
+      <div class="header-controls">
+        <button class="lang-btn" id="langBtn" onclick="toggleLanguage()">KR / EN / JP</button>
+      </div>
     </header>
+
+    <nav class="seo-hub-nav" aria-label="Multilingual SEO Hubs">
+      <span class="label">STORY &amp; BOOK HUBS:</span>
+      <a class="hub-link" href="de/">DE · Deutsch</a>
+      <a class="hub-link" href="en/">EN · English</a>
+      <a class="hub-link" href="ja/">JA · 日本語</a>
+      <a class="hub-link" href="ko/">KO · 한국어 (선물 가이드)</a>
+    </nav>
 
     <div class="global-banner" id="globalBanner">
       <span class="ko">15초 유물 쇼츠와 함께 소장하신 굿즈의 이야기를 만나보세요.</span>
@@ -143,13 +285,96 @@
       <span class="jp">15秒の韓国遺産ショート動画とグッズのストーリーをお届けします。海外配送(PayPal対応)も可能です。</span>
     </div>
 
-    <nav class="nav-pills" id="navPills"></nav>
-    <div class="grid" id="cardGrid"></div>
+    <main>
+      <nav class="nav-pills" id="navPills" aria-label="QR Artifact Stories"></nav>
+      <div class="grid" id="cardGrid"></div>
+
+      <noscript>
+        <section class="seo-section">
+          <h2>ZOOMIN Seoul Heritage QR Archive</h2>
+          <ul>
+            <li><strong>해태 (Haetae):</strong> Seoul's mythical fire-warding guardian at Gyeongbokgung Palace.</li>
+            <li><strong>대동여지도 (Daedongyeojido):</strong> Kim Jeong-ho's 1861 22-volume woodblock map of Korea.</li>
+            <li><strong>방짜유기 수저 (Sujeo):</strong> Traditional Korean bronze spoon and flat chopsticks pair.</li>
+            <li><strong>현대 선비 (Modern Seonbi):</strong> Joseon scholar spirit reimagined with iced coffee and notebook.</li>
+          </ul>
+        </section>
+      </noscript>
+
+      <section class="seo-section" id="seo-hub-overview">
+        <h2>ZOOMIN Multilingual Folklore, Hangul Books &amp; Minhwa Craft</h2>
+        <p>Discover bilingual Korean folktales, practical Hangul pronunciation workbooks on Amazon KDP, and Korean heritage &amp; Minhwa craft goods shipped domestically in Korea or worldwide via MarppleShop.</p>
+
+        <div class="hub-cards">
+          <a class="hub-card" href="de/">
+            <strong>DE · Deutsch Hub</strong>
+            <span>Der Tiger und die getrocknete Kaki (DE-KR) Leseprobe, Aussprache-Tabelle &amp; Elster-Essay</span>
+          </a>
+          <a class="hub-card" href="en/">
+            <strong>EN · English Hub</strong>
+            <span>LIVE KDP Hangul workbooks, Korean folklore guides &amp; Expats in Korea Gift Guide</span>
+          </a>
+          <a class="hub-card" href="ja/">
+            <strong>JA · 日本語ハブ</strong>
+            <span>『トラと干し柿』vs『ふるやのもり』・パッチム7音ガイド・3種ギフトセット</span>
+          </a>
+          <a class="hub-card" href="ko/">
+            <strong>KO · 한국어 허브</strong>
+            <span>외국인 친구·어학당·홈스테이 선물 가이드 (5천원~1만원대) &amp; QR 스토리 연계</span>
+          </a>
+        </div>
+
+        <h3>LIVE on Amazon KDP · Hangul &amp; Folklore Books</h3>
+        <div class="kdp-grid">
+          <div class="kdp-box">
+            <h3>Hangul Unlocked (Book 1 · LIVE)</h3>
+            <p>28-day Hangul reading, vocal-tract consonant diagrams, 7 Batchim rules &amp; 300 practical words. Kindle ($4.99) &amp; Paperback ($12.99).</p>
+            <a class="btn-sm" href="https://www.amazon.com/dp/B0HBFZKB53" target="_blank" rel="noopener">Kindle B0HBFZKB53</a>
+            <a class="btn-sm" href="https://www.amazon.com/dp/B0HT3YRG5H" target="_blank" rel="noopener">Paperback B0HT3YRG5H</a>
+          </div>
+          <div class="kdp-box">
+            <h3>Korean Sentence Patterns (Book 2 · LIVE)</h3>
+            <p>50 core grammar frames, particle builders &amp; everyday dialogue drills with full answer keys. Paperback ($13.99).</p>
+            <a class="btn-sm" href="https://www.amazon.com/dp/B0HT416MP6" target="_blank" rel="noopener">Paperback B0HT416MP6</a>
+          </div>
+          <div class="kdp-box">
+            <h3>Der Tiger und die getrocknete Kaki (DE-KR)</h3>
+            <p>5 classic Korean folktales in German &amp; Korean parallel text with 15 B&amp;W woodblock plates. Free Chapter 1 preview online.</p>
+            <a class="btn-sm" href="de/tiger-und-getrocknete-kaki.html">Leseprobe (DE/KR)</a>
+          </div>
+        </div>
+
+        <h3>[ZOOMIN 민화] Cute Woodblock Collection &amp; MarppleShop Stores</h3>
+        <p>Available as 4-cut sticker sheets (4,500 KRW), big postcard + envelope sets (4,900 KRW), and 3mm clear acrylic keyrings (9,900 KRW) on MarppleShop (<a href="https://marpple.shop/kr/zoominpark" target="_blank" rel="noopener">KR 국내배송</a> · <a href="https://marpple.shop/en/zoominpark" target="_blank" rel="noopener">EN Global</a> · <a href="https://marpple.shop/jp/zoominpark" target="_blank" rel="noopener">JP 日本語</a>).</p>
+        <div class="minhwa-strip">
+          <div class="minhwa-tile"><img src="assets/minhwa_01_tiger_persimmon.jpg" alt="Tiger and Dried Persimmon Minhwa Art" loading="lazy" /><span>호랑이와 곶감</span></div>
+          <div class="minhwa-tile"><img src="assets/minhwa_02_sun_moon.jpg" alt="Sun and Moon Rice Cake Tiger Art" loading="lazy" /><span>해님 달님</span></div>
+          <div class="minhwa-tile"><img src="assets/minhwa_03_rabbit_turtle.jpg" alt="Rabbit and Turtle Sea Walk Art" loading="lazy" /><span>토끼와 자라</span></div>
+          <div class="minhwa-tile"><img src="assets/minhwa_04_lucky_magpie.jpg" alt="Lucky Korean Magpie Hanok Art" loading="lazy" /><span>은혜 갚은 까치</span></div>
+          <div class="minhwa-tile"><img src="assets/minhwa_05_dokkaebi_club.jpg" alt="Cute Dokkaebi Magic Club Art" loading="lazy" /><span>도깨비 방망이</span></div>
+        </div>
+      </section>
+    </main>
 
     <footer>
-      <p id="footerBrand">© 2026 ZOOMIN (Jumin Park) · Zero-Inventory Heritage Craft</p>
-      <div class="cta-row" id="footerCtas"></div>
-      <div class="region-links" id="regionLinks"></div>
+      <p id="footerBrand">© 2026 ZOOMIN (Zoomin Park · 박주민) · Korean Heritage &amp; Folklore Archive</p>
+      <div class="cta-row" id="footerCtas">
+        <a class="cta" href="https://www.youtube.com/@zoominpark" target="_blank" rel="noopener">YouTube: ZOOMIN (@zoominpark)</a>
+        <a class="cta outline" href="https://marpple.shop/kr/zoominpark" target="_blank" rel="noopener">MarppleShop (KR/EN/JP)</a>
+      </div>
+      <div class="region-links" id="regionLinks">
+        Direct Store:
+        <a href="https://marpple.shop/kr/zoominpark" target="_blank" rel="noopener">KR</a> ·
+        <a href="https://marpple.shop/en/zoominpark" target="_blank" rel="noopener">EN (Global)</a> ·
+        <a href="https://marpple.shop/jp/zoominpark" target="_blank" rel="noopener">JP</a>
+      </div>
+      <div class="region-links">
+        Language Hubs:
+        <a href="de/">Deutsch</a> ·
+        <a href="en/">English</a> ·
+        <a href="ja/">日本語</a> ·
+        <a href="ko/">한국어</a>
+      </div>
     </footer>
   </div>
 
