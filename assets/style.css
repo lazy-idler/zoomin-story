@@ -174,6 +174,20 @@ h1 {
   color: #fff8ee;
 }
 
+.paper-card .btn {
+  color: #121722;
+}
+
+.paper-card .btn.outline {
+  color: var(--navy);
+  border-color: var(--navy);
+}
+
+.paper-card .btn.seal {
+  background: var(--seal);
+  color: #fff8ee;
+}
+
 .paper-card {
   background: var(--paper);
   color: var(--ink);
